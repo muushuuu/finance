@@ -1,0 +1,26 @@
+<section class="add-page">
+    <h2>Ajouter une transaction</h2>
+    <form (ngSubmit)="submit()">
+        <label>
+            Date
+            <input type="date" [(ngModel)]="model.date" name="date" required />
+        </label>
+
+        <label>
+            Label
+            <input type="text" [(ngModel)]="model.label" name="label" required />
+        </label>
+
+        <label>
+            Coût
+            <input type="number" step="0.01" [(ngModel)]="model.cost" name="cost" />
+        </label>
+
+        <label>
+            Catégorie
+            <input type="text" [(ngModel)]="model.category" name="category" />
+        </label>
+
+        <button type="submit">Ajouter</button>
+    </form>
+</section>

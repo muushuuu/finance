@@ -1,0 +1,76 @@
+/* App-level styles: header navigation as buttons and main layout */
+
+.top-menu {
+    background: var(--black);
+    color: var(--card);
+    box-shadow: var(--shadow);
+}
+.top-menu nav {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 10px 16px;
+}
+.top-menu a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--card);
+    background: transparent;
+    transition: background 160ms ease, transform 120ms ease;
+    border: 1px solid transparent;
+}
+.top-menu a:hover {
+    transform: translateY(-1px);
+}
+.top-menu a.active {
+    background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+    color: var(--primary-contrast, #fff);
+    box-shadow: 0 6px 18px rgba(124, 77, 255, 0.24);
+}
+
+.main-app {
+    padding: 24px;
+}
+
+/* Make router-outlet content cards */
+main .transactions-page,
+main .charts-page,
+main .add-page,
+main .rules-page {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+}
+
+/* Button defaults */
+.btn {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+.btn.ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid rgba(11, 11, 11, 0.06);
+}
+
+/* small responsive tweaks */
+@media (max-width: 700px) {
+    .top-menu nav {
+        gap: 6px;
+        padding: 8px;
+    }
+    .top-menu a {
+        padding: 8px 10px;
+        font-size: 14px;
+    }
+}

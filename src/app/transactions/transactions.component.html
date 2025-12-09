@@ -1,0 +1,53 @@
+<section class="transactions-page">
+    <h2>Transactions</h2>
+    <table class="transactions-table">
+        <thead>
+            <tr>
+                <th (click)="sortBy('date')" class="sortable">
+                    Date <span class="sort-icon">{{ getSortIcon('date') }}</span>
+                </th>
+                <th (click)="sortBy('label')" class="sortable">
+                    Label <span class="sort-icon">{{ getSortIcon('label') }}</span>
+                </th>
+                <th (click)="sortBy('cost')" class="sortable">
+                    Coût <span class="sort-icon">{{ getSortIcon('cost') }}</span>
+                </th>
+                <th (click)="sortBy('category')" class="sortable">
+                    Catégorie <span class="sort-icon">{{ getSortIcon('category') }}</span>
+                </th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let t of transactions(); trackBy: trackById">
+                <td>{{ t.date }}</td>
+                <td>{{ t.label }}</td>
+                <td [class.negative]="t.cost < 0">{{ t.cost | number : '1.2-2' }}</td>
+                <td>
+                    <span *ngIf="editingCategoryId() !== t.id">{{ t.category || '—' }}</span>
+                </td>
+                <td class="action-cell">
+                    <ng-container *ngIf="editingCategoryId() === t.id">
+                        <select [(ngModel)]="selectedCategory" class="category-select">
+                            <option [value]="undefined">— Aucune —</option>
+                            <option *ngFor="let cat of getAvailableCategories()" [value]="cat">
+                                {{ cat }}
+                            </option>
+                        </select>
+                        <button class="btn btn-sm btn-save" (click)="saveCategory(t.id)">
+                            Valider
+                        </button>
+                        <button class="btn btn-sm btn-cancel" (click)="cancelEditCategory()">
+                            Annuler
+                        </button>
+                    </ng-container>
+                    <ng-container *ngIf="editingCategoryId() !== t.id">
+                        <button class="btn btn-sm" (click)="startEditCategory(t.id, t.category)">
+                            Modifier
+                        </button>
+                    </ng-container>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>

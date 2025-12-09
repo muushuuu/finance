@@ -1,0 +1,20 @@
+<section class="rules-page">
+    <h2>Règles</h2>
+    <form (ngSubmit)="add()">
+        <label>
+            Motif
+            <input [(ngModel)]="model.pattern" name="pattern" />
+        </label>
+        <label>
+            Catégorie
+            <input [(ngModel)]="model.category" name="category" />
+        </label>
+        <button class="btn" type="submit">Ajouter règle</button>
+    </form>
+
+    <ul class="rules-list">
+        <li *ngFor="let r of rules(); let i = index">
+            {{ r.pattern }} → {{ r.category }} <button class="btn ghost" (click)="remove(r.id)">Supprimer</button>
+        </li>
+    </ul>
+</section>

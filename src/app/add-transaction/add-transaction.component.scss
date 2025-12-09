@@ -1,0 +1,13 @@
+.add-page form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 400px;
+}
+.add-page label {
+    display: flex;
+    flex-direction: column;
+}
+.add-page .btn {
+    margin-right: 8px;
+}

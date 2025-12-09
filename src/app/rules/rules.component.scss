@@ -1,0 +1,15 @@
+.rules-list {
+    margin-top: 12px;
+    list-style: none;
+    padding: 0;
+}
+.rules-list li {
+    padding: 6px 0;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.rules-page button {
+    margin-left: 8px;
+}

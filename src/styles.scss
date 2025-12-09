@@ -1,0 +1,58 @@
+/* Global theme variables and basic resets */
+
+:root {
+    --bg: #f6eefc; /* light mauve */
+    --primary: #7c4dff; /* mauve */
+    --primary-dark: #5a2cff;
+    --text: #0b0b0b;
+    --muted: #6b6b6b;
+    --black: #000000;
+    --card: #ffffff;
+    --shadow: 0 6px 18px rgba(11, 11, 11, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+html,
+body,
+#root,
+app-root {
+    height: 100%;
+}
+body {
+    margin: 0;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+        'Helvetica Neue', Arial;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* Utility */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Form inputs */
+input,
+select,
+textarea {
+    border: 1px solid rgba(11, 11, 11, 0.08);
+    background: var(--card);
+    padding: 8px 10px;
+    border-radius: 6px;
+    color: var(--text);
+}
+
+/* Tables */
+table {
+    background: transparent;
+}
